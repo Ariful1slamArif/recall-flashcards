@@ -29,6 +29,4 @@ All content is stored in this browser on this device. Clearing browser site data
 
 ## Deployment
 
-Every push to `main` publishes the site to GitHub Pages through `.github/workflows/static.yml`. In the repository settings, set **Pages → Source** to **GitHub Actions** once.
-
-
+Every push to `main` publishes the site to GitHub Pages through `.github/workflows/static.yml`. The repository is configured to publish with GitHub Actions. Push changes to `main` to trigger a new deployment.
