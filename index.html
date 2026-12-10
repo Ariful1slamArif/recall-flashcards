@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <meta
+      name="description"
+      content="A calm, simple flashcard quiz for focused study."
+    />
+    <title>Recall — Flashcard Study</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">↗</span>recall<span
+            style="font-weight: 450; color: #89918a"
+            >/ study space</span
+          >
+        </div>
+        <div class="top-right">
+          <span class="saved"
+            ><span class="saved-dot"></span
+            ><span id="saveStatus">Saved in this browser</span></span
+          ><span class="avatar" aria-label="Learner">L</span>
+        </div>
+      </header>
+      <main>
+        <div class="eyebrow">A little progress, every day</div>
+        <div class="heading-row">
+          <div>
+            <h1>Make it stick.</h1>
+            <p>One card at a time. Your study space is ready when you are.</p>
+          </div>
+          <button class="text-button" id="resetProgress">
+            ↻ &nbsp;Reset progress
+          </button>
+        </div>
+        <div class="layout">
+          <section class="study-column" aria-label="Flashcard study area">
+            <div class="study-toolbar">
+              <div class="deck-select">
+                <span class="deck-icon" aria-hidden="true">▤</span
+                ><span id="currentDeckName">Design basics</span
+                ><span class="deck-count" id="deckCount">· 8 cards</span>
+              </div>
+              <button
+                class="shuffle"
+                id="shuffleBtn"
+                type="button"
+                title="Shuffle this deck"
+              >
+                ⤨ &nbsp;Shuffle
+              </button>
+            </div>
+            <div class="card-stage">
+              <article class="flashcard" id="flashcard" aria-live="polite">
+                <div class="face front">
+                  <div class="card-top">
+                    <span class="chip" id="frontCategory">Foundations</span
+                    ><span style="display: flex; align-items: center; gap: 12px"
+                      ><button
+                        type="button"
+                        class="text-button"
+                        style="font-size: 11px; padding: 4px"
+                        id="editCardBtn"
+                        aria-label="Edit this card"
+                      >
+                        Edit</button
+                      ><span class="card-number" id="frontNumber"
+                        >01 / 08</span
+                      ></span
+                    >
+                  </div>
+                  <div class="prompt-wrap">
+                    <div class="prompt" id="question">
+                      What is the purpose of a design system?
+                    </div>
+                  </div>
+                  <div class="card-bottom">
+                    <span>QUESTION</span
+                    ><span class="key-hint"
+                      ><span class="key">←</span
+                      ><span class="key">→</span> navigate</span
+                    >
+                  </div>
+                </div>
+                <div class="face back">
+                  <div class="card-top">
+                    <span class="chip">Answer</span
+                    ><span class="card-number" id="backNumber">01 / 08</span>
+                  </div>
+                  <div class="prompt-wrap">
+                    <div>
+                      <div class="answer" id="answer"></div>
+                      <div class="hint" id="answerHint">
+                        Take a moment to say it in your own words.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-bottom">
+                    <span>ANSWER</span
+                    ><span class="key-hint"
+                      ><span class="key">Space</span> flip back</span
+                    >
+                  </div>
+                </div>
+              </article>
+              <button class="flip-button" id="flipBtn" type="button">
+                Show answer <span class="key">Space</span>
+              </button>
+            </div>
+            <div class="study-controls">
+              <button class="nav-btn" id="prevBtn" type="button">
+                ← <span>Previous</span>
+              </button>
+              <div class="dots" id="dots" aria-label="Card position"></div>
+              <button class="nav-btn next" id="nextBtn" type="button">
+                <span>Next</span> →
+              </button>
+            </div>
+            <div class="rate">
+              <button id="againBtn" type="button">↺ &nbsp;Study again</button
+              ><button class="know" id="knowBtn" type="button">
+                ✓ &nbsp;Got it
+              </button>
+            </div>
+          </section>
+          <aside class="sidebar" aria-label="Study overview">
+            <section class="panel progress">
+              <div class="panel-head">
+                <span class="panel-title">Your progress</span
+                ><span class="panel-sub">THIS SESSION</span>
+              </div>
+              <div class="progress-ring" id="progressRing">
+                <div class="ring-value" id="progressValue">
+                  0<small>%</small>
+                </div>
+              </div>
+              <div class="progress-copy">
+                <strong id="masteredCount">0 of 8</strong> cards mastered
+              </div>
+              <div class="progress-stats">
+                <div class="stat">
+                  <div class="stat-label">Reviewed</div>
+                  <div class="stat-value" id="reviewedCount">
+                    0 <span>cards</span>
+                  </div>
+                </div>
+                <div class="stat">
+                  <div class="stat-label">To learn</div>
+                  <div class="stat-value" id="remainingCount">
+                    8 <span>left</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="panel deck-panel">
+              <div class="panel-head">
+                <span class="panel-title">Your decks</span
+                ><span class="panel-sub" id="deckTotal">1 DECK</span>
+              </div>
+              <div class="deck-list" id="deckList"></div>
+              <div class="deck-actions">
+                <button class="outline-btn" id="addCardBtn" type="button">
+                  ＋ Add a card</button
+                ><button class="outline-btn" id="newDeckBtn" type="button">
+                  ＋ New deck
+                </button>
+              </div>
+            </section>
+            <section class="panel tip">
+              <div class="tip-title">✳ &nbsp;Study tip</div>
+              <p>
+                Try to <strong>recall before you reveal.</strong> The effort of
+                remembering helps new ideas stick.
+              </p>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <form class="modal" id="cardForm">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add a flashcard</h2>
+          <button
+            class="close"
+            id="closeModal"
+            type="button"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+        <div class="field">
+          <label for="questionInput">Question</label
+          ><textarea
+            id="questionInput"
+            required
+            maxlength="220"
+            placeholder="What do you want to remember?"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="answerInput">Answer</label
+          ><textarea
+            id="answerInput"
+            required
+            maxlength="400"
+            placeholder="Write a clear, helpful answer"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="categoryInput">Category</label
+          ><input
+            id="categoryInput"
+            maxlength="40"
+            placeholder="e.g. Foundations"
+          />
+        </div>
+        <div class="form-actions">
+          <button class="delete-btn" id="deleteCardBtn" type="button" hidden>
+            Delete card</button
+          ><span></span>
+          <div class="form-right">
+            <button class="cancel-btn" id="cancelModal" type="button">
+              Cancel</button
+            ><button class="save-btn" type="submit">Save card</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
+
